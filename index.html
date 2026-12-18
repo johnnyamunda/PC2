@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pastoral Care System — Easter 2027 Parish Story | Laetare Consult</title>
+  <meta name="description" content="Lent to Easter is the one period every Catholic commits to come to Mass. See how the Pastoral Care System keeps your parish connected all year round.">
+
+  <link rel="canonical" href="https://johnnyamunda.github.io/PC2/">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/favicon-512.png">
+
+  <!-- Open Graph / WhatsApp Link Preview Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_ZA">
+  <meta property="og:site_name" content="Pastoral Care System — by Laetare Consult">
+  <meta property="og:title" content="Easter 2027 Parish Walkthrough — Pastoral Care System">
+  <meta property="og:description" content="Lent to Easter is the one period every Catholic commits to come to Mass. Keep every family remembered all year round.">
+  <meta property="og:url" content="https://johnnyamunda.github.io/PC2/">
+  <meta property="og:image" content="https://johnnyamunda.github.io/PC2/assets/og-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Easter 2027 Parish Walkthrough — Pastoral Care System">
+  <meta name="twitter:description" content="Lent to Easter is the one period every Catholic commits to come to Mass. Keep every family remembered all year round.">
+  <meta name="twitter:image" content="https://johnnyamunda.github.io/PC2/assets/og-preview.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="story.css">
+  <script src="story.js" defer></script>
+</head>
+<body id="top">
+  <!-- Minimal Editorial Header (Zero Website Nav Bar, Clickable Logo Returns Top) -->
+  <header class="story-header">
+    <div class="container header-row">
+      <a class="brand-lockup" href="#top" data-go-top aria-label="Return to top — Pastoral Care System by Laetare Consult">
+        <span class="brand-logo-wrap">
+          <img
+            class="brand-logo"
+            src="assets/laetare-logo.png"
+            alt="Laetare Consult"
+            width="500"
+            height="293"
+          >
+        </span>
+        <span class="brand-title-group">
+          <span class="brand-title">Pastoral Care System</span>
+          <span class="brand-subtitle">by Laetare Consult</span>
+        </span>
+      </a>
+
+      <button
+        class="header-personalise-btn"
+        id="toggle-drawer-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="context-drawer"
+      >
+        Personalise Demo
+      </button>
+    </div>
+
+    <!-- Collapsible Parish Personalisation Drawer (Closed by Default so Hero Opens Clean) -->
+    <div class="context-drawer" id="context-drawer" hidden>
+      <div class="container drawer-inner">
+        <p class="drawer-hint">
+          Previewing as <strong data-parish-name>St Joseph's Parish</strong> · <span data-priest-signature>Fr Mthembu</span>
+        </p>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="parish-name">Parish Name</label>
+            <input
+              class="field-input"
+              id="parish-name"
+              type="text"
+              value="St Joseph's Parish"
+              maxlength="60"
+              autocomplete="organization"
+            >
+          </div>
+          <div class="field-group">
+            <label for="priest-signature">Priest Signature</label>
+            <input
+              class="field-input"
+              id="priest-signature"
+              type="text"
+              value="Fr Mthembu"
+              maxlength="40"
+              autocomplete="name"
+            >
+          </div>
+        </div>
+        <div class="drawer-actions">
+          <button class="btn-quiet" id="reset-personalisation" type="button" hidden>Reset</button>
+          <button class="btn-quiet" id="close-drawer-btn" type="button">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="story-main">
+    <!-- Section 0: Season & Offer-First Editorial Hero -->
+    <section class="story-hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="story-eyebrow tabular">LENT &amp; EASTER 2027 · PARISH WALKTHROUGH</p>
+          <h1 class="hero-title" id="hero-title">
+            Lent to Easter is the one period every Catholic commits to come to Mass.
+          </h1>
+          <p class="hero-lead">
+            Don't miss the chance to capture them—see how the Pastoral Care System keeps you in touch easily all year round.
+          </p>
+
+          <div class="milestone-strip tabular" aria-label="Easter walkthrough timeline">
+            <div class="milestone-item">
+              <span class="milestone-when">Before 7 March</span>
+              <span class="milestone-what">Test &amp; Prepare</span>
+            </div>
+            <div class="milestone-item">
+              <span class="milestone-when">Lent to Easter</span>
+              <span class="milestone-what">Collect Every Family</span>
+            </div>
+            <div class="milestone-item">
+              <span class="milestone-when">All Year Round</span>
+              <span class="milestone-what">Stay in Touch</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="hero-start-link" href="#chapter-admin">Read the 45-second story</a>
+            <a class="hero-offer-link" href="#chapter-offer">Jump to Easter Offer</a>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <img
+            class="editorial-img"
+            src="assets/beat0-easter-welcome.webp"
+            alt="A South African Catholic parish priest welcoming multi-generational families outside sunlit open church doors after Easter Mass"
+            width="1200"
+            height="675"
+            loading="eager"
+            fetchpriority="high"
+          >
+        </figure>
+      </div>
+    </section>
+
+    <!-- Chronological Timeline Story Spine -->
+    <div class="timeline-story">
+      <div class="container timeline-container">
+
+        <!-- Chapter 01: Now to Easter (Admin Reality) -->
+        <article
+          class="timeline-chapter is-visible"
+          id="chapter-admin"
+          data-milestone="01 · Now to Easter"
+          aria-labelledby="ch1-title"
+        >
+          <span class="timeline-node" aria-hidden="true"></span>
+          <div class="chapter-grid">
+            <figure class="chapter-media">
+              <img
+                class="editorial-img"
+                src="assets/beat1-parish-office.webp"
+                alt="A parish priest at a desk stacked with paper forms while parishioners walk past the doorway"
+                width="1200"
+                height="675"
+                loading="lazy"
+              >
+            </figure>
+
+            <div class="chapter-content">
+              <p class="story-eyebrow tabular">01 · NOW TO EASTER</p>
+              <h2 class="chapter-title" id="ch1-title">
+                From paper forms, cards, and spreadsheets to knowing every parishioner.
+              </h2>
+              <p class="chapter-lead">
+                See how the System lightens parish admin, freeing time for pastoral work.
+              </p>
+
+              <div class="proof-card">
+                <div class="proof-header">
+                  <span class="proof-heading">Daily Parish Reality</span>
+                </div>
+
+                <div class="segmented-control" role="tablist" aria-label="Compare before and after">
+                  <button
+                    class="segmented-tab"
+                    id="tab-current"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="panel-current"
+                  >
+                    Today's Reality
+                  </button>
+                  <button
+                    class="segmented-tab segmented-tab--callout"
+                    id="tab-system"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-system"
+                  >
+                    Benefit of the System
+                  </button>
+                </div>
+
+                <div id="panel-current" role="tabpanel" aria-labelledby="tab-current">
+                  <ul class="compact-list">
+                    <li class="compact-item">
+                      <span class="compact-label">Newcomers:</span>
+                      Paper forms and welcome cards sit in a tray for weeks.
+                    </li>
+                    <li class="compact-item">
+                      <span class="compact-label">Birthdays:</span>
+                      Remembered by chance; quiet parishioners feel missed.
+                    </li>
+                    <li class="compact-item">
+                      <span class="compact-label">Reports:</span>
+                      A full weekend counting forms, cards, and spreadsheets.
+                    </li>
+                  </ul>
+                </div>
+
+                <div id="panel-system" role="tabpanel" aria-labelledby="tab-system" hidden>
+                  <ul class="compact-list">
+                    <li class="compact-item">
+                      <span class="compact-label">Newcomers:</span>
+                      <span data-priest-signature>Fr Mthembu</span> reminded of new people for 30 days.
+                    </li>
+                    <li class="compact-item">
+                      <span class="compact-label">Birthdays:</span>
+                      Personalised WhatsApp message sent automatically from <span data-parish-name>St Joseph's Parish</span> to the person.
+                    </li>
+                    <li class="compact-item">
+                      <span class="compact-label">Reports:</span>
+                      Member reports always available and up to date.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 02: Every Morning at 7:00 AM (Pastoral Warmth) -->
+        <article
+          class="timeline-chapter"
+          id="chapter-birthdays"
+          data-milestone="02 · Every 7:00 AM"
+          aria-labelledby="ch2-title"
+        >
+          <span class="timeline-node" aria-hidden="true"></span>
+          <div class="chapter-grid">
+            <figure class="chapter-media">
+              <img
+                class="editorial-img"
+                src="assets/beat2-pastoral-warmth.webp"
+                alt="A smiling parishioner reading a morning birthday greeting on her phone at breakfast"
+                width="1200"
+                height="675"
+                loading="lazy"
+              >
+            </figure>
+
+            <div class="chapter-content">
+              <p class="story-eyebrow tabular">02 · EVERY MORNING AT 7:00 AM</p>
+              <h2 class="chapter-title" id="ch2-title">
+                Every person's birthday acknowledged at 7:00 AM—personal message even on public holidays.
+              </h2>
+              <p class="chapter-lead">
+                Automatic morning WhatsApp wishes (costs included), plus group SMS and email.
+              </p>
+
+              <div class="proof-card" aria-live="polite">
+                <div class="proof-header">
+                  <span class="proof-heading"><span data-parish-name>St Joseph's Parish</span> · Morning WhatsApp</span>
+                  <button class="inline-chip-btn" id="inline-personalise-btn" type="button">
+                    Use Your Parish Name
+                  </button>
+                </div>
+
+                <div class="wa-thread">
+                  <div class="wa-bubble wa-bubble--outgoing">
+                    <div class="wa-meta">
+                      <span data-parish-name>St Joseph's Parish</span>
+                      <span class="wa-time tabular">07:00</span>
+                    </div>
+                    <p class="wa-text">
+                      Good morning Mrs Ndlovu. Wishing you a blessed birthday from <span data-parish-name>St Joseph's Parish</span>. May God's grace walk with your family this year. — <span data-priest-signature>Fr Mthembu</span>
+                    </p>
+                  </div>
+
+                  <div class="wa-bubble" id="wa-reply">
+                    <div class="wa-meta">
+                      <span>Mrs Thandiwe Ndlovu</span>
+                      <span class="wa-time tabular">07:14</span>
+                    </div>
+                    <p class="wa-text">
+                      Thank you <span data-priest-signature>Fr Mthembu</span>. You made my morning—see you at Mass on Sunday.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="proof-actions">
+                  <button class="proof-action-btn" id="replay-wa-btn" type="button">
+                    Send 7:00 AM Greeting
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 03: Anytime, All Year (Census, Reports & Secretary Sync) -->
+        <article
+          class="timeline-chapter"
+          id="chapter-continuity"
+          data-milestone="03 · Anytime, Anywhere"
+          aria-labelledby="ch3-title"
+        >
+          <span class="timeline-node" aria-hidden="true"></span>
+          <div class="chapter-grid">
+            <figure class="chapter-media">
+              <img
+                class="editorial-img"
+                src="assets/beat3-records-continuity.webp"
+                alt="A parish priest and parish secretary calmly reviewing clean parish reports together"
+                width="1200"
+                height="675"
+                loading="lazy"
+              >
+            </figure>
+
+            <div class="chapter-content">
+              <p class="story-eyebrow tabular">03 · ANYTIME, ANYWHERE, ALL YEAR</p>
+              <h2 class="chapter-title" id="ch3-title">
+                Diocesan census figures and member reports, available all the time.
+              </h2>
+              <p class="chapter-lead">
+                Your secretary updates from anywhere; you immediately see the changes across families, ministries, and baptism status.
+              </p>
+
+              <!-- Always-Visible Live Census & Reports -->
+              <div class="proof-card">
+                <div class="proof-header">
+                  <span class="proof-heading">Sample Reports &amp; Census · <span data-parish-name>St Joseph's Parish</span></span>
+                </div>
+
+                <div class="filter-row" role="group" aria-label="Filter parish reports and census">
+                  <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">All</button>
+                  <button class="filter-pill" type="button" data-filter="male" aria-pressed="false">Male</button>
+                  <button class="filter-pill" type="button" data-filter="female" aria-pressed="false">Female</button>
+                  <button class="filter-pill" type="button" data-filter="children" aria-pressed="false">Children</button>
+                  <button class="filter-pill" type="button" data-filter="ministry" aria-pressed="false">In Ministry</button>
+                  <button class="filter-pill" type="button" data-filter="families" aria-pressed="false">Families</button>
+                </div>
+
+                <div class="census-bar" aria-live="polite">
+                  <p class="census-bar-title tabular" id="census-view-title">
+                    All Parishioners — 480 Members
+                  </p>
+                  <div class="census-grid tabular">
+                    <div class="census-cell">
+                      <span class="census-num" id="census-baptised">442</span>
+                      <span class="census-lbl">Baptised</span>
+                    </div>
+                    <div class="census-cell">
+                      <span class="census-num" id="census-not-baptised">38</span>
+                      <span class="census-lbl">Not Baptised</span>
+                    </div>
+                    <div class="census-cell">
+                      <span class="census-num" id="census-ministry">124</span>
+                      <span class="census-lbl">In Ministry</span>
+                    </div>
+                    <div class="census-cell">
+                      <span class="census-num" id="census-families">162</span>
+                      <span class="census-lbl">Families</span>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="mini-register" id="register-list"></ul>
+              </div>
+
+              <!-- Always-Visible Secretary Sync & Monthly Email Digest -->
+              <div class="proof-card digest-card">
+                <div class="digest-header">
+                  <p class="digest-title"><span data-parish-name>St Joseph's Parish</span> — Monthly Email Digest (Messages)</p>
+                  <p class="digest-sub">Sent to <span data-priest-signature>Fr Mthembu</span> · Role-based logins protect member information</p>
+                </div>
+
+                <div class="digest-stats tabular">
+                  <div class="digest-stat">
+                    <span class="digest-val">89</span>
+                    <span class="digest-lbl">Birthdays</span>
+                  </div>
+                  <div class="digest-stat">
+                    <span class="digest-val">20</span>
+                    <span class="digest-lbl">Wedding Anniversaries</span>
+                  </div>
+                  <div class="digest-stat">
+                    <span class="digest-val">5</span>
+                    <span class="digest-lbl">Welcome</span>
+                  </div>
+                </div>
+
+                <p class="secretary-note">
+                  <span class="compact-label">Secretary Daily Role:</span>
+                  Updates families, sections, new members, and ministries from anywhere. Optional finance module available if needed.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 04: Closing Lent & Easter Offer -->
+        <section
+          class="timeline-chapter offer-chapter"
+          id="chapter-offer"
+          data-milestone="04 · Before Laetare Sunday"
+          aria-labelledby="ch4-title"
+        >
+          <span class="timeline-node" aria-hidden="true"></span>
+          <div class="offer-section-wrap">
+            <p class="story-eyebrow tabular">04 · BEFORE LAETARE SUNDAY</p>
+            <h2 class="chapter-title" id="ch4-title">
+              Collect your full parish at Easter.
+            </h2>
+
+            <div class="offer-box">
+              <ul class="offer-list">
+                <li>
+                  <strong>Respond by <span class="tabular">Laetare Sunday (7 March 2027)</span></strong>
+                </li>
+                <li>
+                  <strong>2 Months Free + Free Setup</strong> — an easy opportunity to test, and keep all parish data if you stop
+                </li>
+                <li>
+                  <strong class="tabular">R 399,00 / month</strong> thereafter (WhatsApp included; annual discount available)
+                </li>
+                <li>
+                  <strong>Trusted since 2016</strong> in South Africa, by Durban parishes
+                </li>
+              </ul>
+            </div>
+
+            <button
+              class="rollout-toggle-btn"
+              id="rollout-toggle-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="rollout-panel"
+            >
+              <span>How Easter setup works (3 simple steps)</span>
+              <span id="rollout-indicator">+</span>
+            </button>
+
+            <div class="rollout-panel" id="rollout-panel" hidden>
+              <ul class="compact-list">
+                <li class="compact-item">
+                  <span class="compact-label tabular">01 Opportunity to test:</span>
+                  Explore the system ahead of Easter—zero upfront data-capture burden.
+                </li>
+                <li class="compact-item">
+                  <span class="compact-label tabular">02 Lent to Easter (10 February–28 March 2027):</span>
+                  Print forms + WhatsApp Google Form link to collect the full parish at peak attendance.
+                </li>
+                <li class="compact-item">
+                  <span class="compact-label tabular">03 Support:</span>
+                  Remote training (Meet / Teams) or in-person in Durban.
+                </li>
+              </ul>
+            </div>
+
+            <div class="field-row confirm-fields">
+              <div class="field-group">
+                <label for="offer-parish-name">Your Parish Name</label>
+                <input
+                  class="field-input"
+                  id="offer-parish-name"
+                  type="text"
+                  value="St Joseph's Parish"
+                  maxlength="60"
+                >
+              </div>
+              <div class="field-group">
+                <label for="offer-priest-signature">Your Name / Title</label>
+                <input
+                  class="field-input"
+                  id="offer-priest-signature"
+                  type="text"
+                  value="Fr Mthembu"
+                  maxlength="40"
+                >
+              </div>
+            </div>
+
+            <div class="cta-stack">
+              <a
+                class="btn-primary"
+                id="cta-book-demo"
+                href="https://wa.me/27768750296?text=Good%20day%20Dr%20Nyamunda.%20I%20would%20like%20to%20claim%20the%20Lent%202027%20offer%20and%20book%20a%2015-minute%20remote%20demo%20for%20St%20Joseph's%20Parish%20(Fr%20Mthembu)."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Claim Lent Offer &amp; Book 15-Min Demo
+              </a>
+              <a
+                class="btn-secondary"
+                id="cta-forward-secretary"
+                href="https://wa.me/?text=Please%20take%2045%20seconds%20to%20view%20this%20Pastoral%20Care%20System%20Easter%20walkthrough%20for%20St%20Joseph's%20Parish%3A%20https%3A%2F%2Fjohnnyamunda.github.io%2FPC2%2F"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Forward to Parish Secretary
+              </a>
+            </div>
+
+            <div class="cta-meta-row">
+              <a
+                class="cta-email-link"
+                id="cta-email-demo"
+                href="mailto:john@laetare.co.za?subject=Lent%202027%20Offer%20%26%2015-Min%20Demo%20%E2%80%94%20St%20Joseph's%20Parish"
+              >Or email john@laetare.co.za</a>
+              <a class="back-top-link" href="#top" data-go-top>Back to top</a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Clean Editorial Footer (Clickable Logo Returns Top) -->
+  <footer class="story-footer">
+    <div class="container footer-row">
+      <a class="footer-logo-link" href="#top" data-go-top aria-label="Return to top — Laetare Consult">
+        <span class="brand-logo-wrap brand-logo-wrap--warm">
+          <img
+            class="brand-logo"
+            src="assets/laetare-logo.png"
+            alt="Laetare Consult"
+            width="500"
+            height="293"
+            loading="lazy"
+          >
+        </span>
+      </a>
+      <p class="footer-text">
+        Pastoral Care System — by Laetare Consult · Dr John Nyamunda · Laetare Consult (Pty) Ltd · Reg. 2023/893275/07 · 23 Somme Road, Musgrave, Durban, 4001 · <span class="tabular">+27 76 875 0296</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Slim Sticky Bottom Offer Bar (Tracks Active Chapter; Auto-Hides at #chapter-offer) -->
+  <aside class="sticky-offer-bar" id="sticky-offer-bar" aria-label="Quick offer bar">
+    <div class="container sticky-bar-inner">
+      <span class="sticky-milestone tabular" id="sticky-milestone">Easter 2027 Story</span>
+      <a class="sticky-claim-btn" href="#chapter-offer">Claim Easter Offer</a>
+    </div>
+  </aside>
+</body>
+</html>
