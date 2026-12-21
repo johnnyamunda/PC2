@@ -6,6 +6,47 @@
   const CANONICAL_URL = "https://johnnyamunda.github.io/PC2/";
   const DEMO_WHATSAPP_NUMBER = "27768750296";
   const DEMO_EMAIL = "john@laetare.co.za";
+  const VARIANT = "PC2";
+
+  /* Ad-blocker-proof ref code + fail-safe Umami event tracking */
+  function cleanTag(val) {
+    return String(val || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]/g, "")
+      .slice(0, 24);
+  }
+
+  function parseTrackingContext() {
+    let source = "";
+    let campaign = "";
+    try {
+      const params = new URLSearchParams(window.location.search);
+      source = cleanTag(params.get("utm_source") || params.get("src"));
+      campaign = cleanTag(params.get("utm_campaign") || params.get("cmp"));
+    } catch {
+      /* ignore URL parsing issues */
+    }
+    const refCode = [VARIANT, source, campaign].filter(Boolean).join("-");
+    return { variant: VARIANT, source, campaign, refCode };
+  }
+
+  const tracking = parseTrackingContext();
+
+  function trackEvent(eventName, props = {}) {
+    if (typeof window.umami === "undefined" || typeof window.umami.track !== "function") {
+      return;
+    }
+    try {
+      const payload = { variant: VARIANT };
+      if (tracking.source) payload.source = tracking.source;
+      if (tracking.campaign) payload.campaign = tracking.campaign;
+      Object.assign(payload, props);
+      window.umami.track(eventName, payload);
+    } catch {
+      /* ignore analytics errors */
+    }
+  }
 
   /* Realistic sample parish census dataset (480 parishioners across 162 families) */
   const CENSUS_VIEWS = {
@@ -225,6 +266,7 @@
   });
 
   /* Chronological Chapter Observer & Slim Sticky Bottom Offer Bar */
+  const seenChapters = new Set();
 
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(
@@ -232,6 +274,11 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
+            const chId = entry.target.id;
+            if (chId && !seenChapters.has(chId)) {
+              seenChapters.add(chId);
+              trackEvent("chapter_view", { chapter: chId });
+            }
           }
         });
       },
@@ -295,6 +342,8 @@
   const refsModal = document.getElementById("refs-modal");
   const openRefsBtn = document.getElementById("open-refs-btn");
   const closeRefsBtn = document.getElementById("close-refs-btn");
+  const stickyOfferCta = document.querySelector(".sticky-claim-btn");
+  let personaliseTracked = false;
 
   function setDrawerOpen(open) {
     if (!contextDrawer || !toggleDrawerBtn) return;
@@ -314,13 +363,12 @@
   }
 
   function getShareUrl() {
-    if (
+    const base =
       window.location.protocol === "https:" &&
       window.location.hostname !== "localhost"
-    ) {
-      return window.location.href.split("#")[0];
-    }
-    return CANONICAL_URL;
+        ? window.location.href.split("#")[0].split("?")[0]
+        : CANONICAL_URL;
+    return `${base}?utm_source=forward&utm_campaign=parish_share`;
   }
 
   function syncPersonalisation(rawParishValue, rawPriestValue, source) {
@@ -340,6 +388,16 @@
     const parish = rawParishValue.trim() || DEFAULT_PARISH;
     const priest = rawPriestValue.trim() || DEFAULT_PRIEST;
 
+    if (
+      source !== "init" &&
+      source !== "reset" &&
+      !personaliseTracked &&
+      (parish !== DEFAULT_PARISH || priest !== DEFAULT_PRIEST)
+    ) {
+      personaliseTracked = true;
+      trackEvent("personalise_used", { input_location: source });
+    }
+
     document.querySelectorAll("[data-parish-name]").forEach((node) => {
       node.textContent = parish;
     });
@@ -358,7 +416,7 @@
     if (demoBtn) {
       const demoMessage =
         `Good day Dr Nyamunda. I would like to claim the Lent 2027 offer and book ` +
-        `a 15-minute remote demo for ${parish} (${priest}).`;
+        `a 15-minute remote demo for ${parish} (${priest}). [Ref: ${tracking.refCode}]`;
       demoBtn.href = `https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${encodeURIComponent(demoMessage)}`;
     }
 
@@ -373,14 +431,15 @@
       const subject = `Lent 2027 Offer & 15-Min Demo — ${parish}`;
       const body =
         `Good day Dr Nyamunda,\n\nWe would like to claim the Lent/Easter 2027 offer ` +
-        `and book a 15-minute remote demo for ${parish}.\n\nWarm regards,\n${priest}`;
+        `and book a 15-minute remote demo for ${parish}.\n\nWarm regards,\n${priest}` +
+        `\n\n[Ref: ${tracking.refCode}]`;
       emailLink.href =
         `mailto:${DEMO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
 
     if (requestRefsBtn) {
       const refsMessage =
-        `Good day Dr Nyamunda. Please share the full signed parish reference letters for ${parish} (${priest}).`;
+        `Good day Dr Nyamunda. Please share the full signed parish reference letters for ${parish} (${priest}). [Ref: ${tracking.refCode}]`;
       requestRefsBtn.href =
         `https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${encodeURIComponent(refsMessage)}`;
     }
@@ -389,7 +448,8 @@
       const subject = `Request for Signed Parish References — ${parish}`;
       const body =
         `Good day Dr Nyamunda,\n\nPlease share the full signed parish reference letters ` +
-        `for the Pastoral Care System.\n\nWarm regards,\n${priest}\n${parish}`;
+        `for the Pastoral Care System.\n\nWarm regards,\n${priest}\n${parish}` +
+        `\n\n[Ref: ${tracking.refCode}]`;
       requestRefsEmail.href =
         `mailto:${DEMO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
@@ -464,6 +524,7 @@
 
   if (waReplayBtn && waTyping && waReply && waStatusText) {
     waReplayBtn.addEventListener("click", () => {
+      trackEvent("wa_replay_clicked");
       if (replyTimer) {
         clearTimeout(replyTimer);
         replyTimer = null;
@@ -590,7 +651,9 @@
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      applyCensusFilter(btn.dataset.filter || "all");
+      const filterKey = btn.dataset.filter || "all";
+      trackEvent("census_filter_clicked", { filter: filterKey });
+      applyCensusFilter(filterKey);
     });
   });
 
@@ -615,10 +678,16 @@
   }
 
   if (billMonthlyBtn) {
-    billMonthlyBtn.addEventListener("click", () => setBillingView("monthly"));
+    billMonthlyBtn.addEventListener("click", () => {
+      trackEvent("billing_toggled", { plan: "monthly" });
+      setBillingView("monthly");
+    });
   }
   if (billAnnualBtn) {
-    billAnnualBtn.addEventListener("click", () => setBillingView("annual"));
+    billAnnualBtn.addEventListener("click", () => {
+      trackEvent("billing_toggled", { plan: "annual" });
+      setBillingView("annual");
+    });
   }
 
   /* Chapter 04: Collapsible 3-Step Easter Rollout Toggle */
@@ -650,7 +719,40 @@
   }
 
   if (openRefsBtn) {
-    openRefsBtn.addEventListener("click", () => setRefsModalOpen(true));
+    openRefsBtn.addEventListener("click", () => {
+      trackEvent("refs_modal_opened");
+      setRefsModalOpen(true);
+    });
+  }
+  if (stickyOfferCta) {
+    stickyOfferCta.addEventListener("click", () => {
+      trackEvent("sticky_offer_clicked");
+    });
+  }
+  if (demoBtn) {
+    demoBtn.addEventListener("click", () => {
+      trackEvent("cta_click", { action: "whatsapp_demo" });
+    });
+  }
+  if (emailLink) {
+    emailLink.addEventListener("click", () => {
+      trackEvent("cta_click", { action: "email_demo" });
+    });
+  }
+  if (forwardBtn) {
+    forwardBtn.addEventListener("click", () => {
+      trackEvent("cta_click", { action: "forward_secretary" });
+    });
+  }
+  if (requestRefsBtn) {
+    requestRefsBtn.addEventListener("click", () => {
+      trackEvent("cta_click", { action: "whatsapp_refs" });
+    });
+  }
+  if (requestRefsEmail) {
+    requestRefsEmail.addEventListener("click", () => {
+      trackEvent("cta_click", { action: "email_refs" });
+    });
   }
   if (closeRefsBtn) {
     closeRefsBtn.addEventListener("click", () => setRefsModalOpen(false));
